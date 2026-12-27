@@ -1049,31 +1049,26 @@ function renderCustomerView(data) {
     document.getElementById('sec-aujua')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
-  // Block 2: 실물 리플릿 시술후 손질방법 4줄 체크표
-  const careText = (data.cares || []).join(' ');
-  const hasFront = data.frontDry || (careText.includes('내려서') ? '내려서 말린 후 올려서' : careText.includes('올려서') ? '올려서 말린 후' : '');
-  const hasDir = data.dryDir || (careText.includes('반대') ? '모류반대방향' : careText.includes('모류') ? '모류방향' : '');
-  const hasWind = data.dryWind || (careText.includes('찬바람') || careText.includes('차가운') ? '차가운 바람' : careText.includes('따뜻') ? '따뜻한 바람' : '');
-  const hasMoist = data.dryMoist || (careText.includes('수분감 없') ? '수분감 없게' : careText.includes('수분감') ? '수분감 있게' : '');
-  const hasProd = data.careProd || (careText.includes('트리트먼트') && careText.includes('에센스') ? '트리트먼트 / 에센스' : careText.includes('트리트먼트') ? '트리트먼트' : careText.includes('에센스') ? '에센스' : '');
-  const hasScalpOnly = !!(data.scalpOnlyDry || careText.includes('두피만 건조'));
-  const hl = (v, opt) => v === opt ? `<span class="pick">${opt}</span>` : opt;
+  // Block 2: 모바일 가독성 최적화 - 고객님께 해당하는 손질법만 큼직하게 표시
+  const careList = (data.cares && data.cares.length) ? data.cares : [];
+  if (careList.length) {
+    const c2 = document.createElement('div');
+    c2.className = 'leaflet-card';
+    c2.innerHTML = `
+      <div class="lf-body">
+        <div class="lf-care-title" style="margin-bottom:12px;">시술후 손질방법</div>
+        <div style="display:flex;flex-direction:column;gap:9px;">
+          ${careList.map(c => `<div style="display:grid;grid-template-columns:18px 1fr;gap:8px;align-items:start;font-size:13.5px;line-height:1.55;color:#191919;font-weight:500;">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:3px;background:#191919;color:#fff;font-size:10px;font-weight:700;margin-top:2px;">✓</span>
+            <span>${esc(c)}</span>
+          </div>`).join('')}
+        </div>
+      </div>
+    `;
+    cardEl.appendChild(c2);
+  }
 
-  const c2 = document.createElement('div');
-  c2.className = 'leaflet-card';
-  c2.innerHTML = `
-    <div class="lf-body">
-      <div class="lf-care-title">시술후 손질방법</div>
-      <div class="lf-care-item${hasFront ? ' on' : ''}"><i>${hasFront ? '✓' : ''}</i><div>앞머리는 [${hl(hasFront, '내려서 말린 후 올려서')} / ${hl(hasFront, '올려서 말린 후')}] 스타일링 해주세요.</div></div>
-      <div class="lf-care-item${(hasDir || hasWind || hasMoist) ? ' on' : ''}"><i>${(hasDir || hasWind || hasMoist) ? '✓' : ''}</i><div>[${hl(hasDir, '모류방향')} / ${hl(hasDir, '모류반대방향')}]으로 [${hl(hasWind, '차가운 바람')} / ${hl(hasWind, '따뜻한 바람')}]으로 [${hl(hasMoist, '수분감 있게')} / ${hl(hasMoist, '수분감 없게')}] 건조해주세요.</div></div>
-      <div class="lf-care-item${hasProd ? ' on' : ''}"><i>${hasProd ? '✓' : ''}</i><div>[${hl(hasProd, '트리트먼트')} / ${hl(hasProd, '에센스')}] 사용을 필수로 해주세요.</div></div>
-      <div class="lf-care-item${hasScalpOnly ? ' on' : ''}"><i>${hasScalpOnly ? '✓' : ''}</i><div>두피만 건조 후 수분감 있게 스타일링 해주세요.</div></div>
-      ${(data.cares && data.cares.length) ? `<div style="margin-top:11px;padding-top:10px;border-top:1px dashed #e2e0db;font-size:11.5px;color:#444;line-height:1.6;">${data.cares.map(c => `· ${esc(c)}`).join('<br>')}</div>` : ''}
-    </div>
-  `;
-  cardEl.appendChild(c2);
-
-  // Block 3: 실물 리플릿 고객님 맞춤 헤어컨설팅 가이드 (1~6회차)
+  // Block 3: 채워진 회차만 기본 노출 + 빈 회차(③~⑥)는 접이식으로 깔끔하게
   const shortDate = (d) => {
     if (!d) return '/';
     const m = String(d).match(/(\d{2})[.\-/](\d{2})$/);
@@ -1084,22 +1079,32 @@ function renderCustomerView(data) {
     ...(data.nextPlan ? [{ v: '/', n: '/', p: data.nextPlan }] : [])
   ];
   const nums = ['①','②','③','④','⑤','⑥'];
+  const rowHtml = (n, idx) => {
+    const r = planRows[idx] || {};
+    const act = !!(r.v && r.v !== '/') || !!r.p;
+    return `<div class="guide-step">
+      <span class="guide-num">${n}</span>
+      <span class="guide-cell${act ? ' active' : ''}">${esc(r.v || '/')}</span>
+      <span class="guide-cell${act ? ' active' : ''}">${esc(r.n || '/')}</span>
+      <span class="guide-cell plan${act ? ' active' : ''}">${esc(r.p || '')}</span>
+    </div>`;
+  };
+  const activeCount = Math.max(1, planRows.filter(r => (r.v && r.v !== '/') || r.p).length);
   const c3 = document.createElement('div');
   c3.className = 'leaflet-card';
   c3.innerHTML = `
     <div class="lf-body">
       <div class="lf-care-title" style="margin-bottom:8px;">고객님 맞춤 헤어컨설팅 가이드</div>
       <div class="guide-head"><span></span><span style="text-align:center;">방문일</span><span style="text-align:center;">다음방문일</span><span class="bar">시술플랜</span></div>
-      ${nums.map((n, idx) => {
-        const r = planRows[idx] || {};
-        const act = !!(r.v && r.v !== '/') || !!r.p;
-        return `<div class="guide-step">
-          <span class="guide-num">${n}</span>
-          <span class="guide-cell${act ? ' active' : ''}">${esc(r.v || '/')}</span>
-          <span class="guide-cell${act ? ' active' : ''}">${esc(r.n || '/')}</span>
-          <span class="guide-cell plan${act ? ' active' : ''}">${esc(r.p || '')}</span>
-        </div>${idx < 5 ? '<div class="guide-arrow">↓</div>' : ''}`;
-      }).join('')}
+      ${nums.slice(0, activeCount).map((n, idx) => rowHtml(n, idx) + (idx < activeCount - 1 ? '<div class="guide-arrow">↓</div>' : '')).join('')}
+      ${activeCount < 6 ? `
+        <details style="margin-top:8px;">
+          <summary style="list-style:none;cursor:pointer;font-size:11.5px;color:#777;font-weight:500;padding-top:6px;border-top:1px dashed #e6e4df;text-align:center;">전체 6회차 플랜 보기 ▾</summary>
+          <div style="margin-top:8px;">
+            ${nums.slice(activeCount).map((n, j) => '<div class="guide-arrow">↓</div>' + rowHtml(n, activeCount + j)).join('')}
+          </div>
+        </details>
+      ` : ''}
     </div>
   `;
   cardEl.appendChild(c3);
@@ -1193,8 +1198,6 @@ let currentData = {
     "앞머리는 내려서 말린 후 가르마 방향 잡아주기",
     "따뜻한 바람으로 뿌리 방향 잡고 찬바람으로 마무리"
   ],
-  "frontDry": "내려서 말린 후 올려서",
-  "dryWind": "차가운 바람",
   "note": "오늘 컷 라인 편하게 손질되시면 다음에는 말씀드린 가르마펌도 같이 고민해 봐요!",
   "nextStr": "2027.01.24",
   "aujuaHair": [
