@@ -453,6 +453,21 @@ footer {
 }
 .sm-next span { color: rgba(255,255,255,0.72); font-size: 12px; }
 .sm-next strong { color: #fff; font-weight: 700; text-align: right; }
+
+.aujua-thumb {
+  width: 24px;
+  height: 54px;
+  object-fit: contain;
+  flex-shrink: 0;
+  margin-right: 12px;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,0.08));
+}
+.line-left {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  flex: 1;
+}
 </style>
 </head>
 <body>
@@ -1101,6 +1116,31 @@ const aujuaKo = {
   ],
 };
 let aujuaDir = null;
+const AUJUA_IMG_BASE = "https://ooo81o.github.io/care/img/aujua/";
+const AUJUA_IMG = {
+  "필멜로우": "fillmellow.png",
+  "퀜치": "quench.png",
+  "아쿠아비어": "aquaveer.png",
+  "스무스": "smooth.png",
+  "리페어리티": "repairlity.png",
+  "인메트리": "inmmetry.png",
+  "이뮤라이즈": "immurise.png",
+  "아틸": "altiell.png",
+  "디올럼": "diorum.png",
+  "모이스트캄": "moistcalm.png",
+  "그로우시브": "growsive.png",
+  "오세남": "oathenam.png",
+  "에이징 스파": "agingspa.png",
+  "포르티스": "fortice.png",
+  "프리세디아": "presedia.png",
+};
+function aujuaThumbFor(name) {
+  for (const [k, f] of Object.entries(AUJUA_IMG)) {
+    if (name.includes(k)) return AUJUA_IMG_BASE + f;
+  }
+  return "";
+}
+
 function renderAujua() {
   const cw = document.getElementById('aujuaConcern'); cw.innerHTML = '';
   aujuaKo.concerns.forEach(([dir, label]) => {
@@ -1116,9 +1156,13 @@ function renderAujua() {
     const match = !aujuaDir || dirs.includes(aujuaDir);
     row.style.opacity = match ? '1' : '0.3';
     row.style.background = (aujuaDir && match) ? 'var(--soft)' : '';
+    const left = document.createElement('div'); left.className = 'line-left';
+    const tUrl = aujuaThumbFor(name);
+    if (tUrl) { const im = document.createElement('img'); im.src = tUrl; im.alt = name; im.className = 'aujua-thumb'; im.loading = 'lazy'; left.appendChild(im); }
     const sp = document.createElement('span'); sp.innerHTML = `<strong>${name}</strong> · ${desc}`;
+    left.appendChild(sp);
     const em = document.createElement('em'); em.textContent = dirs.map(k => aujuaKo.dirs[k]).join(' · ');
-    row.append(sp, em); lw.appendChild(row);
+    row.append(left, em); lw.appendChild(row);
   });
 }
 renderAujua();
@@ -1157,11 +1201,15 @@ function renderScalp() {
     const match = !scalpDir || dirs.includes(scalpDir);
     row.style.opacity = match ? '1' : '0.3';
     row.style.background = (scalpDir && match) ? 'var(--soft)' : (!scalpDir && fav ? 'var(--soft)' : '');
+    const left = document.createElement('div'); left.className = 'line-left';
+    const tUrl = aujuaThumbFor(name);
+    if (tUrl) { const im = document.createElement('img'); im.src = tUrl; im.alt = name; im.className = 'aujua-thumb'; im.loading = 'lazy'; left.appendChild(im); }
     const sp = document.createElement('span');
     sp.innerHTML = `<strong>${name}</strong> · ${desc}`;
+    left.appendChild(sp);
     const em = document.createElement('em');
     em.textContent = tag;
-    row.append(sp, em); lw.appendChild(row);
+    row.append(left, em); lw.appendChild(row);
   });
 }
 renderScalp();
