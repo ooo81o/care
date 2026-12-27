@@ -468,6 +468,226 @@ footer {
   min-width: 0;
   flex: 1;
 }
+
+/* === HADUN 실물 리플릿 스타일매핑 카드 === */
+.leaflet-card {
+  background: #fff;
+  border: 1px solid #d9d6d0;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 3px 14px rgba(0,0,0,0.04);
+  margin-bottom: 14px;
+}
+.lf-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid #e7e5e0;
+  background: #faf9f7;
+  font-size: 12px;
+  color: #555;
+}
+.lf-head strong { color: #191919; font-weight: 700; letter-spacing: 0.04em; font-size: 12.5px; }
+.lf-body { padding: 14px 16px; }
+.lf-row {
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  gap: 8px;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid #f0eeea;
+}
+.lf-row:last-child { border-bottom: none; }
+.lf-lbl {
+  font-size: 12px;
+  font-weight: 600;
+  color: #444;
+  letter-spacing: -0.02em;
+}
+.lf-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: center;
+}
+.lf-ck {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #9b9995;
+  font-weight: 400;
+  line-height: 1.3;
+}
+.lf-ck i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 11px;
+  height: 11px;
+  border: 1.1px solid #b8b5af;
+  border-radius: 1px;
+  font-style: normal;
+  font-size: 8px;
+  line-height: 1;
+  color: transparent;
+  background: #fff;
+  flex-shrink: 0;
+}
+.lf-ck.on {
+  color: #191919;
+  font-weight: 700;
+}
+.lf-ck.on i {
+  background: #191919;
+  border-color: #191919;
+  color: #fff;
+}
+.lf-line {
+  font-size: 12.5px;
+  color: #191919;
+  font-weight: 600;
+  border-bottom: 1px solid #8a8782;
+  padding: 2px 2px 4px;
+  min-height: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.lf-line.empty { color: #b5b2ac; font-weight: 400; }
+.lf-line-link {
+  background: none;
+  border: none;
+  padding: 0;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+.lf-line-link .go {
+  font-size: 11px;
+  color: #777;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.lf-care-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #191919;
+  margin-bottom: 10px;
+}
+.lf-care-item {
+  display: grid;
+  grid-template-columns: 14px 1fr;
+  gap: 7px;
+  align-items: start;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #8f8d88;
+  margin-bottom: 9px;
+}
+.lf-care-item:last-child { margin-bottom: 0; }
+.lf-care-item i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  border: 1.1px solid #b8b5af;
+  border-radius: 1px;
+  margin-top: 3px;
+  font-style: normal;
+  font-size: 8px;
+  color: transparent;
+  background: #fff;
+}
+.lf-care-item.on { color: #333; }
+.lf-care-item.on i {
+  background: #191919;
+  border-color: #191919;
+  color: #fff;
+}
+.lf-care-item .pick {
+  color: #191919;
+  font-weight: 700;
+  background: #f2f0ec;
+  padding: 0 3px;
+  border-radius: 2px;
+}
+/* 1~6회차 고객님 맞춤 헤어컨설팅 가이드 */
+.guide-head {
+  display: grid;
+  grid-template-columns: 18px 54px 54px 1fr;
+  gap: 5px;
+  align-items: center;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #555;
+  margin-bottom: 6px;
+}
+.guide-head .bar {
+  background: #e9e7e3;
+  border-radius: 99px;
+  padding: 3px 6px;
+  text-align: center;
+}
+.guide-step {
+  display: grid;
+  grid-template-columns: 18px 54px 54px 1fr;
+  gap: 5px;
+  align-items: center;
+  margin-bottom: 2px;
+}
+.guide-num {
+  font-size: 11px;
+  font-weight: 600;
+  color: #555;
+  text-align: center;
+}
+.guide-cell {
+  font-size: 10.5px;
+  color: #888;
+  background: #f3f2ef;
+  border-radius: 2px;
+  padding: 4px 5px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-left: 1px solid #d7d5d0;
+  border-right: 1px solid #d7d5d0;
+}
+.guide-cell.plan { text-align: left; padding: 4px 7px; }
+.guide-cell.active {
+  background: #fff;
+  color: #191919;
+  font-weight: 700;
+  border-left: 1.5px solid #191919;
+  border-right: 1.5px solid #191919;
+  border-top: 1px solid #dedcd7;
+  border-bottom: 1px solid #dedcd7;
+}
+.guide-arrow {
+  font-size: 9px;
+  color: #888;
+  padding-left: 4px;
+  line-height: 1;
+  margin: 1px 0 3px;
+}
+.lf-next-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 16px;
+  background: #191919;
+  color: #fff;
+  font-size: 12.5px;
+}
+.lf-next-bar span { color: rgba(255,255,255,0.75); }
+.lf-next-bar strong { color: #fff; font-weight: 700; }
+
 </style>
 </head>
 <body>
@@ -773,72 +993,126 @@ function renderCustomerView(data) {
   const hasAny = menuParts.length || (data.cares && data.cares.length) || (data.aujuaHair && data.aujuaHair.length) || data.scalp || data.nextStr;
 
   cardEl.innerHTML = '';
-  cardEl.className = 'sm-card';
-  if (hasAny) {
-    const head = document.createElement('div');
-    head.className = 'sm-head';
-    head.innerHTML = `<span>스타일매핑 리포트</span><span>${data.visit || fmtDate()}</span>`;
-    cardEl.appendChild(head);
+  cardEl.className = '';
+  cardEl.style.display = 'block';
 
-    const body = document.createElement('div');
-    body.className = 'sm-body';
+  const esc = (v) => String(v || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"'&#39;'}[c]));
+  const ckRow = (items, selected) => items.map(it => {
+    const on = selected.includes(it);
+    return `<span class="lf-ck${on ? ' on' : ''}"><i>${on ? '✓' : ''}</i>${esc(it)}</span>`;
+  }).join('');
 
-    if (menuParts.length) {
-      const bl = document.createElement('div'); bl.className = 'sm-block';
-      bl.innerHTML = `<div class="sm-lbl">오늘의 시술</div><div class="sm-menu">${menuParts.join(' · ')}</div>`;
-      body.appendChild(bl);
+  // Infer leaflet checkboxes from menus when explicit leaflet fields are omitted
+  const menusArr = data.menus || [];
+  const designOpts = ['컷', '염색', '펌', '모발클리닉', '두피스파'];
+  const designSel = data.design || (() => {
+    const set = new Set();
+    menusArr.forEach(m => {
+      if (m.includes('컷')) set.add('컷');
+      if (m.includes('컬러') || m.includes('염색')) set.add('염색');
+      if (m.includes('펌') || m.includes('매직')) set.add('펌');
+      if (m.includes('모발') || m.includes('클리닉')) set.add('모발클리닉');
+      if (m.includes('두피')) set.add('두피스파');
+    });
+    return [...set];
+  })();
+
+  const hairStateSel = data.hairState || [];
+  const scalpStateSel = data.scalpState || [];
+  const stylingSel = data.styling || [];
+  const homecareSel = data.homecare || ((data.aujuaHair && data.aujuaHair.length || data.scalp) ? ['모발샴푸', '두피샴푸', '트리트먼트'] : []);
+  const styleText = data.style || menusArr.join(' · ');
+  const recParts = [];
+  if (data.aujuaHair && data.aujuaHair.length) recParts.push(...data.aujuaHair.map(x => x.replace('★ ', '').split('(')[0]));
+  if (data.scalp) recParts.push(data.scalp.replace('★ ', '').split('(')[0]);
+  const recText = data.recommended || recParts.join(' · ');
+
+  // Block 1: 실물 리플릿 스타일매핑 7줄 체크표
+  const c1 = document.createElement('div');
+  c1.className = 'leaflet-card';
+  c1.innerHTML = `
+    <div class="lf-head"><strong>HADUN 스타일매핑</strong><span>${esc(data.visit || fmtDate())}</span></div>
+    <div class="lf-body">
+      <div class="lf-row"><div class="lf-lbl">디자인</div><div class="lf-checks">${ckRow(designOpts, designSel)}</div></div>
+      <div class="lf-row"><div class="lf-lbl">스타일링 / 컬러</div><div class="lf-line${styleText ? '' : ' empty'}"><span>${esc(styleText || '오늘 시술 내용')}</span></div></div>
+      <div class="lf-row"><div class="lf-lbl">모발상태</div><div class="lf-checks">${ckRow(['건강','손상','건조','얇음','굵음'], hairStateSel)}</div></div>
+      <div class="lf-row"><div class="lf-lbl">두피상태</div><div class="lf-checks">${ckRow(['정상','지성','민감','건성'], scalpStateSel)}</div></div>
+      <div class="lf-row"><div class="lf-lbl">스타일링</div><div class="lf-checks">${ckRow(['에센스','왁스','컬크림','오일','스프레이'], stylingSel)}</div></div>
+      <div class="lf-row"><div class="lf-lbl">홈케어</div><div class="lf-checks">${ckRow(['모발샴푸','두피샴푸','두피에센스','트리트먼트'], homecareSel)}</div></div>
+      <div class="lf-row"><div class="lf-lbl">추천제품</div><button type="button" class="lf-line lf-line-link${recText ? '' : ' empty'}" id="lfJumpAujua"><span>${esc(recText || '오주아 라인 보기')}</span><span class="go">오주아 ›</span></button></div>
+    </div>
+    ${data.nextStr ? `<div class="lf-next-bar"><span>예쁘게 유지되는 다음 방문일</span><strong>${esc(data.nextStr)}</strong></div>` : ''}
+  `;
+  cardEl.appendChild(c1);
+  const jumpBtn = c1.querySelector('#lfJumpAujua');
+  if (jumpBtn) jumpBtn.addEventListener('click', () => {
+    document.getElementById('sec-aujua')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  // Block 2: 실물 리플릿 시술후 손질방법 4줄 체크표
+  const careText = (data.cares || []).join(' ');
+  const hasFront = data.frontDry || (careText.includes('내려서') ? '내려서 말린 후 올려서' : careText.includes('올려서') ? '올려서 말린 후' : '');
+  const hasDir = data.dryDir || (careText.includes('반대') ? '모류반대방향' : careText.includes('모류') ? '모류방향' : '');
+  const hasWind = data.dryWind || (careText.includes('찬바람') || careText.includes('차가운') ? '차가운 바람' : careText.includes('따뜻') ? '따뜻한 바람' : '');
+  const hasMoist = data.dryMoist || (careText.includes('수분감 없') ? '수분감 없게' : careText.includes('수분감') ? '수분감 있게' : '');
+  const hasProd = data.careProd || (careText.includes('트리트먼트') && careText.includes('에센스') ? '트리트먼트 / 에센스' : careText.includes('트리트먼트') ? '트리트먼트' : careText.includes('에센스') ? '에센스' : '');
+  const hasScalpOnly = !!(data.scalpOnlyDry || careText.includes('두피만 건조'));
+  const hl = (v, opt) => v === opt ? `<span class="pick">${opt}</span>` : opt;
+
+  const c2 = document.createElement('div');
+  c2.className = 'leaflet-card';
+  c2.innerHTML = `
+    <div class="lf-body">
+      <div class="lf-care-title">시술후 손질방법</div>
+      <div class="lf-care-item${hasFront ? ' on' : ''}"><i>${hasFront ? '✓' : ''}</i><div>앞머리는 [${hl(hasFront, '내려서 말린 후 올려서')} / ${hl(hasFront, '올려서 말린 후')}] 스타일링 해주세요.</div></div>
+      <div class="lf-care-item${(hasDir || hasWind || hasMoist) ? ' on' : ''}"><i>${(hasDir || hasWind || hasMoist) ? '✓' : ''}</i><div>[${hl(hasDir, '모류방향')} / ${hl(hasDir, '모류반대방향')}]으로 [${hl(hasWind, '차가운 바람')} / ${hl(hasWind, '따뜻한 바람')}]으로 [${hl(hasMoist, '수분감 있게')} / ${hl(hasMoist, '수분감 없게')}] 건조해주세요.</div></div>
+      <div class="lf-care-item${hasProd ? ' on' : ''}"><i>${hasProd ? '✓' : ''}</i><div>[${hl(hasProd, '트리트먼트')} / ${hl(hasProd, '에센스')}] 사용을 필수로 해주세요.</div></div>
+      <div class="lf-care-item${hasScalpOnly ? ' on' : ''}"><i>${hasScalpOnly ? '✓' : ''}</i><div>두피만 건조 후 수분감 있게 스타일링 해주세요.</div></div>
+      ${(data.cares && data.cares.length) ? `<div style="margin-top:11px;padding-top:10px;border-top:1px dashed #e2e0db;font-size:11.5px;color:#444;line-height:1.6;">${data.cares.map(c => `· ${esc(c)}`).join('<br>')}</div>` : ''}
+    </div>
+  `;
+  cardEl.appendChild(c2);
+
+  // Block 3: 실물 리플릿 고객님 맞춤 헤어컨설팅 가이드 (1~6회차)
+  const shortDate = (d) => {
+    if (!d) return '/';
+    const m = String(d).match(/(\d{2})[.\-/](\d{2})$/);
+    return m ? `${Number(m[1])}/${Number(m[2])}` : String(d);
+  };
+  const planRows = data.planRows || [
+    { v: shortDate(data.visit), n: shortDate(data.nextStr), p: styleText || menusArr.join(' · ') },
+    ...(data.nextPlan ? [{ v: '/', n: '/', p: data.nextPlan }] : [])
+  ];
+  const nums = ['①','②','③','④','⑤','⑥'];
+  const c3 = document.createElement('div');
+  c3.className = 'leaflet-card';
+  c3.innerHTML = `
+    <div class="lf-body">
+      <div class="lf-care-title" style="margin-bottom:8px;">고객님 맞춤 헤어컨설팅 가이드</div>
+      <div class="guide-head"><span></span><span style="text-align:center;">방문일</span><span style="text-align:center;">다음방문일</span><span class="bar">시술플랜</span></div>
+      ${nums.map((n, idx) => {
+        const r = planRows[idx] || {};
+        const act = !!(r.v && r.v !== '/') || !!r.p;
+        return `<div class="guide-step">
+          <span class="guide-num">${n}</span>
+          <span class="guide-cell${act ? ' active' : ''}">${esc(r.v || '/')}</span>
+          <span class="guide-cell${act ? ' active' : ''}">${esc(r.n || '/')}</span>
+          <span class="guide-cell plan${act ? ' active' : ''}">${esc(r.p || '')}</span>
+        </div>${idx < 5 ? '<div class="guide-arrow">↓</div>' : ''}`;
+      }).join('')}
+    </div>
+  `;
+  cardEl.appendChild(c3);
+
+  const npEl = document.getElementById('viewNextPlan');
+  if (npEl) {
+    if (data.nextPlan) {
+      npEl.innerHTML = `<span class="np-lbl">다음 방문 때 이렇게 해 드릴게요</span>${esc(data.nextPlan)}`;
+      npEl.style.display = 'block';
+    } else {
+      npEl.style.display = 'none';
     }
-
-    if (data.cares && data.cares.length) {
-      const bl = document.createElement('div'); bl.className = 'sm-block';
-      const lbl = document.createElement('div'); lbl.className = 'sm-lbl'; lbl.textContent = '집에서 손질하는 법';
-      const chips = document.createElement('div'); chips.className = 'sm-chips';
-      data.cares.forEach(c => {
-        const ch = document.createElement('div'); ch.className = 'sm-chip'; ch.textContent = c;
-        chips.appendChild(ch);
-      });
-      bl.append(lbl, chips); body.appendChild(bl);
-    }
-
-    if ((data.aujuaHair && data.aujuaHair.length) || data.scalp) {
-      const bl = document.createElement('div'); bl.className = 'sm-block';
-      const lbl = document.createElement('div'); lbl.className = 'sm-lbl'; lbl.textContent = '추천 오주아 홈케어';
-      const g = document.createElement('div'); g.className = 'sm-grid-2';
-      if (data.aujuaHair && data.aujuaHair.length) {
-        const m1 = document.createElement('button'); m1.type = 'button'; m1.className = 'sm-mini';
-        m1.style.cssText = 'text-align:left;width:100%;cursor:pointer;';
-        m1.innerHTML = `<b style="display:flex;justify-content:space-between;">모발 라인 <span>›</span></b><span>${data.aujuaHair.join(', ')}</span>`;
-        m1.addEventListener('click', () => {
-          document.querySelector('.sub-btn[data-apane="hair"]')?.click();
-          document.getElementById('sec-aujua')?.scrollIntoView({ behavior: 'smooth' });
-        });
-        g.appendChild(m1);
-      }
-      if (data.scalp) {
-        const m2 = document.createElement('button'); m2.type = 'button'; m2.className = 'sm-mini';
-        m2.style.cssText = 'text-align:left;width:100%;cursor:pointer;';
-        m2.innerHTML = `<b style="display:flex;justify-content:space-between;">두피 라인 <span>›</span></b><span>${data.scalp}</span>`;
-        m2.addEventListener('click', () => {
-          document.querySelector('.sub-btn[data-apane="scalp"]')?.click();
-          document.getElementById('sec-aujua')?.scrollIntoView({ behavior: 'smooth' });
-        });
-        g.appendChild(m2);
-      }
-      bl.append(lbl, g); body.appendChild(bl);
-    }
-
-    cardEl.appendChild(body);
-
-    if (data.nextStr) {
-      const nx = document.createElement('div'); nx.className = 'sm-next';
-      nx.innerHTML = `<span style="white-space:nowrap;">예쁘게 유지되는 다음 방문일</span><strong>${data.nextStr}</strong>`;
-      cardEl.appendChild(nx);
-    }
-    cardEl.style.display = 'block';
-  } else {
-    cardEl.style.display = 'none';
   }
-
   if (data.note) {
     noteEl.textContent = data.note;
     noteEl.style.display = 'block';
@@ -898,19 +1172,38 @@ let currentData = {
   "menus": [
     "다운펌"
   ],
-  "style": "",
+  "design": [
+    "컷",
+    "펌"
+  ],
+  "style": "다운펌",
+  "hairState": [
+    "건강"
+  ],
+  "scalpState": [
+    "정상"
+  ],
+  "styling": [
+    "에센스"
+  ],
+  "homecare": [
+    "모발샴푸",
+    "두피샴푸"
+  ],
   "cares": [
     "앞머리 내려서 말린 후 올리기",
     "옆머리는 위에서 아래로 눌러 말리기",
     "찬바람으로 마무리"
   ],
+  "frontDry": "내려서 말린 후 올려서",
+  "dryWind": "차가운 바람",
   "note": "고객님 오늘 하루도 좋은 하루 보내세요",
   "nextStr": "2027.01.24",
   "aujuaHair": [
     "★ 필멜로우(FILLMELLOW)"
   ],
   "scalp": "★ 모이스트캄(MOISTCALM)",
-  "nextPlan": "4주 뒤에는 옆머리 다운펌 리터치로 가장 깔끔한 라인 유지해 드릴게요."
+  "nextPlan": "4주 뒤 옆머리 다운펌 리터치로 깔끔한 라인 유지"
 };
 renderCustomerView(currentData);
 selectAftercare('m-perm');
