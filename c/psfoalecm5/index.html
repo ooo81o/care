@@ -790,13 +790,23 @@ function renderCustomerView(data) {
       const lbl = document.createElement('div'); lbl.className = 'sm-lbl'; lbl.textContent = '추천 오주아 홈케어';
       const g = document.createElement('div'); g.className = 'sm-grid-2';
       if (data.aujuaHair && data.aujuaHair.length) {
-        const m1 = document.createElement('div'); m1.className = 'sm-mini';
-        m1.innerHTML = `<b>모발 라인</b><span>${data.aujuaHair.join(', ')}</span>`;
+        const m1 = document.createElement('button'); m1.type = 'button'; m1.className = 'sm-mini';
+        m1.style.cssText = 'text-align:left;width:100%;cursor:pointer;';
+        m1.innerHTML = `<b style="display:flex;justify-content:space-between;">모발 라인 <span>›</span></b><span>${data.aujuaHair.join(', ')}</span>`;
+        m1.addEventListener('click', () => {
+          document.querySelector('.sub-btn[data-apane="hair"]')?.click();
+          document.getElementById('sec-aujua')?.scrollIntoView({ behavior: 'smooth' });
+        });
         g.appendChild(m1);
       }
       if (data.scalp) {
-        const m2 = document.createElement('div'); m2.className = 'sm-mini';
-        m2.innerHTML = `<b>두피 라인</b><span>${data.scalp}</span>`;
+        const m2 = document.createElement('button'); m2.type = 'button'; m2.className = 'sm-mini';
+        m2.style.cssText = 'text-align:left;width:100%;cursor:pointer;';
+        m2.innerHTML = `<b style="display:flex;justify-content:space-between;">두피 라인 <span>›</span></b><span>${data.scalp}</span>`;
+        m2.addEventListener('click', () => {
+          document.querySelector('.sub-btn[data-apane="scalp"]')?.click();
+          document.getElementById('sec-aujua')?.scrollIntoView({ behavior: 'smooth' });
+        });
         g.appendChild(m2);
       }
       bl.append(lbl, g); body.appendChild(bl);
