@@ -276,6 +276,55 @@ footer {
   color: var(--ink);
 }
 .foot-links a { border-bottom: 1px solid var(--ink); padding-bottom: 1px; }
+
+.concern-hint {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 10px;
+}
+.concern-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  cursor: pointer;
+  user-select: none;
+  min-height: 40px;
+  transition: all 0.15s ease;
+}
+.concern-btn::before {
+  content: "";
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line-strong);
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  line-height: 1;
+}
+.concern-btn.on {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+  font-weight: 600;
+}
+.concern-btn.on::before {
+  content: "✓";
+  border-color: #fff;
+  background: #fff;
+  color: var(--ink);
+}
 </style>
 </head>
 <body>
@@ -498,13 +547,15 @@ footer {
 
     <!-- 모발 라인 -->
     <div class="aujua-pane show" id="apane-hair">
-      <div class="opts" id="aujuaConcern" style="margin-bottom:18px;"></div>
+      <p class="concern-hint">👇 내 모발 고민을 눌러 보세요 (맞는 라인만 진하게 보여요)</p>
+      <div class="opts" id="aujuaConcern" style="margin-bottom:18px;gap:8px;"></div>
       <div id="aujuaLines"></div>
     </div>
 
     <!-- 두피 라인 -->
     <div class="aujua-pane" id="apane-scalp">
-      <div class="opts" id="scalpConcern" style="margin-bottom:18px;"></div>
+      <p class="concern-hint">👇 내 두피 고민을 눌러 보세요 (맞는 라인만 진하게 보여요)</p>
+      <div class="opts" id="scalpConcern" style="margin-bottom:18px;gap:8px;"></div>
       <div id="scalpLines"></div>
       <div class="note-box" style="margin-top:18px;font-size:13px;color:var(--sub);">
         두피는 계절과 컨디션에 따라 달라집니다. 다음 방문 때 두피 상태를 다시 체크해 가장 맞는 오주아 두피 라인을 추천해 드릴게요.
@@ -875,7 +926,7 @@ function renderAujua() {
   const cw = document.getElementById('aujuaConcern'); cw.innerHTML = '';
   aujuaKo.concerns.forEach(([dir, label]) => {
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'opt' + (aujuaDir === dir ? ' on' : '');
+    b.type = 'button'; b.className = 'concern-btn' + (aujuaDir === dir ? ' on' : '');
     b.textContent = label;
     b.addEventListener('click', () => { aujuaDir = aujuaDir === dir ? null : dir; renderAujua(); });
     cw.appendChild(b);
@@ -916,7 +967,7 @@ function renderScalp() {
   const cw = document.getElementById('scalpConcern'); cw.innerHTML = '';
   scalpKo.concerns.forEach(([dir, label]) => {
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'opt' + (scalpDir === dir ? ' on' : '');
+    b.type = 'button'; b.className = 'concern-btn' + (scalpDir === dir ? ' on' : '');
     b.textContent = label;
     b.addEventListener('click', () => { scalpDir = scalpDir === dir ? null : dir; renderScalp(); });
     cw.appendChild(b);
