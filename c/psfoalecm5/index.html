@@ -913,7 +913,7 @@ let currentData = {
   "nextPlan": "4주 뒤에는 옆머리 다운펌 리터치로 가장 깔끔한 라인 유지해 드릴게요."
 };
 renderCustomerView(currentData);
-selectAftercare('downperm');
+selectAftercare('m-perm');
 
 // Editor open/close
 const editor = document.getElementById('editorPanel');
@@ -966,7 +966,7 @@ document.getElementById('editForm').addEventListener('submit', e => {
   currentData = collectForm();
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(currentData)); } catch {}
   renderCustomerView(currentData);
-selectAftercare('downperm');
+selectAftercare('m-perm');
   document.getElementById('editorToast').textContent = '첫 페이지에 적용했어요! 이제 링크를 보내거나 이미지로 저장하세요.';
   editor.classList.remove('show');
   window.scrollTo({ top: 0, behavior: 'smooth' });
