@@ -401,6 +401,14 @@ footer {
     <div class="summary-card" id="summaryCard" style="display:none;"></div>
     <div class="note-box" id="viewNote" style="display:none;"></div>
 
+    <div id="asBox" style="display:none;margin-top:14px;padding:15px 16px;border:1px solid var(--line);background:#fff;font-size:13.5px;color:var(--sub);line-height:1.7;">
+      <div style="font-size:12px;font-weight:700;color:var(--ink);margin-bottom:4px;">다음 방문 때 이렇게 해 드릴게요</div>
+      <div id="nextPlanText" style="margin-bottom:10px;"></div>
+      <div style="padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);">
+        시술 후 7일 안에 불편하신 부분 있으면 부담 없이 편하게 말씀해 주세요. 꼼꼼히 다시 봐 드릴게요.
+      </div>
+    </div>
+
     <nav class="jump-nav" aria-label="바로가기">
       <a href="#sec-care">시술 후 관리 방법</a>
       <a href="#sec-aujua">오주아 홈케어 제안</a>
@@ -591,6 +599,11 @@ function renderCustomerView(data) {
   } else {
     noteEl.style.display = 'none';
   }
+  const asEl = document.getElementById('asBox');
+  if (asEl && data.nextPlan) {
+    document.getElementById('nextPlanText').textContent = data.nextPlan;
+    asEl.style.display = 'block';
+  }
 
   // Auto-select matching aftercare tab if applicable
   if (data.menus && data.menus.length) {
@@ -651,7 +664,8 @@ let currentData = {
   "aujuaHair": [
     "★ 필멜로우(FILLMELLOW)"
   ],
-  "scalp": "★ 모이스트캄(MOISTCALM)"
+  "scalp": "★ 모이스트캄(MOISTCALM)",
+  "nextPlan": "4주 뒤에는 옆머리 다운펌 리터치와 컷으로 가장 깔끔한 라인 유지해 드릴게요."
 };
 renderCustomerView(currentData);
 selectAftercare('m-perm');
