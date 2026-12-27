@@ -996,7 +996,7 @@ function renderCustomerView(data) {
   cardEl.className = '';
   cardEl.style.display = 'block';
 
-  const esc = (v) => String(v || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"'&#39;'}[c]));
+  const esc = (v) => String(v || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const ckRow = (items, selected) => items.map(it => {
     const on = selected.includes(it);
     return `<span class="lf-ck${on ? ' on' : ''}"><i>${on ? '✓' : ''}</i>${esc(it)}</span>`;
