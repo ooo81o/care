@@ -354,6 +354,105 @@ footer {
   font-weight: 600;
   border-radius: 6px;
 }
+
+.sm-card {
+  background: #fff;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+}
+.sm-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 18px;
+  background: var(--soft);
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sub);
+}
+.sm-body { padding: 18px; }
+.sm-block + .sm-block {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.sm-lbl {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.sm-menu {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.025em;
+}
+.sm-chips {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sm-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.sm-chip::before {
+  content: "✓";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.sm-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.sm-mini {
+  background: var(--soft);
+  border-radius: 7px;
+  padding: 11px 12px;
+}
+.sm-mini b {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+.sm-mini span {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.sm-next {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 14px 18px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 13.5px;
+}
+.sm-next span { color: rgba(255,255,255,0.72); font-size: 12px; }
+.sm-next strong { color: #fff; font-weight: 700; text-align: right; }
 </style>
 </head>
 <body>
@@ -653,24 +752,63 @@ function renderCustomerView(data) {
   greetEl.textContent = data.name ? `${data.name} 고객님,\n방문해 주셔서 감사합니다.` : '방문해 주셔서 감사합니다.';
   introEl.textContent = '오늘 함께해 주셔서 기뻤어요. 집에서도 편하게 손질하실 수 있도록 오늘 시술 내용과 관리 방법을 정리해 드립니다.';
 
-  const rows = [];
   const menuParts = [];
   if (data.menus && data.menus.length) menuParts.push(data.menus.join(', '));
   if (data.style) menuParts.push(data.style);
-  if (menuParts.length) rows.push(['오늘 시술', menuParts.join(' · ')]);
-  if (data.cares && data.cares.length) rows.push(['손질 방법', data.cares.map(c => `· ${c}`).join('\n')]);
-  if (data.aujuaHair && data.aujuaHair.length) rows.push(['추천 모발라인', data.aujuaHair.join(', ')]);
-  if (data.scalp) rows.push(['추천 두피케어', data.scalp]);
-  if (data.nextStr) rows.push(['다음 추천일', data.nextStr]);
+  const hasAny = menuParts.length || (data.cares && data.cares.length) || (data.aujuaHair && data.aujuaHair.length) || data.scalp || data.nextStr;
 
   cardEl.innerHTML = '';
-  if (rows.length) {
-    rows.forEach(([k, v]) => {
-      const r = document.createElement('div'); r.className = 's-row';
-      const b = document.createElement('b'); b.textContent = k;
-      const s = document.createElement('span'); s.textContent = v;
-      r.append(b, s); cardEl.appendChild(r);
-    });
+  cardEl.className = 'sm-card';
+  if (hasAny) {
+    const head = document.createElement('div');
+    head.className = 'sm-head';
+    head.innerHTML = `<span>스타일매핑 리포트</span><span>${data.visit || fmtDate()}</span>`;
+    cardEl.appendChild(head);
+
+    const body = document.createElement('div');
+    body.className = 'sm-body';
+
+    if (menuParts.length) {
+      const bl = document.createElement('div'); bl.className = 'sm-block';
+      bl.innerHTML = `<div class="sm-lbl">오늘의 시술</div><div class="sm-menu">${menuParts.join(' · ')}</div>`;
+      body.appendChild(bl);
+    }
+
+    if (data.cares && data.cares.length) {
+      const bl = document.createElement('div'); bl.className = 'sm-block';
+      const lbl = document.createElement('div'); lbl.className = 'sm-lbl'; lbl.textContent = '집에서 손질하는 법';
+      const chips = document.createElement('div'); chips.className = 'sm-chips';
+      data.cares.forEach(c => {
+        const ch = document.createElement('div'); ch.className = 'sm-chip'; ch.textContent = c;
+        chips.appendChild(ch);
+      });
+      bl.append(lbl, chips); body.appendChild(bl);
+    }
+
+    if ((data.aujuaHair && data.aujuaHair.length) || data.scalp) {
+      const bl = document.createElement('div'); bl.className = 'sm-block';
+      const lbl = document.createElement('div'); lbl.className = 'sm-lbl'; lbl.textContent = '추천 오주아 홈케어';
+      const g = document.createElement('div'); g.className = 'sm-grid-2';
+      if (data.aujuaHair && data.aujuaHair.length) {
+        const m1 = document.createElement('div'); m1.className = 'sm-mini';
+        m1.innerHTML = `<b>모발 라인</b><span>${data.aujuaHair.join(', ')}</span>`;
+        g.appendChild(m1);
+      }
+      if (data.scalp) {
+        const m2 = document.createElement('div'); m2.className = 'sm-mini';
+        m2.innerHTML = `<b>두피 라인</b><span>${data.scalp}</span>`;
+        g.appendChild(m2);
+      }
+      bl.append(lbl, g); body.appendChild(bl);
+    }
+
+    cardEl.appendChild(body);
+
+    if (data.nextStr) {
+      const nx = document.createElement('div'); nx.className = 'sm-next';
+      nx.innerHTML = `<span>다음 방문 추천</span><strong>${data.nextStr}</strong>`;
+      cardEl.appendChild(nx);
+    }
     cardEl.style.display = 'block';
   } else {
     cardEl.style.display = 'none';
