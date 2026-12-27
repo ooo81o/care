@@ -806,7 +806,7 @@ function renderCustomerView(data) {
 
     if (data.nextStr) {
       const nx = document.createElement('div'); nx.className = 'sm-next';
-      nx.innerHTML = `<span>다음 방문 추천</span><strong>${data.nextStr}</strong>`;
+      nx.innerHTML = `<span style="white-space:nowrap;">예쁘게 유지되는 다음 방문일</span><strong>${data.nextStr}</strong>`;
       cardEl.appendChild(nx);
     }
     cardEl.style.display = 'block';
