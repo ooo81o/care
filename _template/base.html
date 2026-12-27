@@ -1074,17 +1074,16 @@ function renderCustomerView(data) {
     return m ? `${Number(m[1])}/${Number(m[2])}` : String(d);
   };
   const planRows = data.planRows || [
-    { v: shortDate(data.visit), n: shortDate(data.nextStr), p: styleText || menusArr.join(' · ') },
-    ...(data.nextPlan ? [{ v: '/', n: '/', p: data.nextPlan }] : [])
+    { v: shortDate(data.visit), p: styleText || menusArr.join(' · ') },
+    ...((data.nextStr || data.nextPlan) ? [{ v: data.nextStr ? shortDate(data.nextStr) : '예정', p: data.nextPlan || '다음 방문 추천' }] : [])
   ];
   const nums = ['①','②','③','④','⑤','⑥'];
   const rowHtml = (n, idx) => {
     const r = planRows[idx] || {};
     const act = !!(r.v && r.v !== '/') || !!r.p;
-    return `<div class="guide-step">
+    return `<div class="guide-step" style="grid-template-columns:18px 66px 1fr;">
       <span class="guide-num">${n}</span>
       <span class="guide-cell${act ? ' active' : ''}">${esc(r.v || '/')}</span>
-      <span class="guide-cell${act ? ' active' : ''}">${esc(r.n || '/')}</span>
       <span class="guide-cell plan${act ? ' active' : ''}">${esc(r.p || '')}</span>
     </div>`;
   };
@@ -1094,7 +1093,7 @@ function renderCustomerView(data) {
   c3.innerHTML = `
     <div class="lf-body">
       <div class="lf-care-title" style="margin-bottom:8px;">고객님 맞춤 헤어컨설팅 가이드</div>
-      <div class="guide-head"><span></span><span style="text-align:center;">방문일</span><span style="text-align:center;">다음방문일</span><span class="bar">시술플랜</span></div>
+      <div class="guide-head" style="grid-template-columns:18px 66px 1fr;"><span></span><span style="text-align:center;">방문일</span><span class="bar">시술플랜</span></div>
       ${nums.slice(0, activeCount).map((n, idx) => rowHtml(n, idx) + (idx < activeCount - 1 ? '<div class="guide-arrow">↓</div>' : '')).join('')}
       ${activeCount < 6 ? `
         <details style="margin-top:8px;">
