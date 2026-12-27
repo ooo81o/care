@@ -687,6 +687,48 @@ footer {
 .lf-next-bar span { color: rgba(255,255,255,0.75); }
 .lf-next-bar strong { color: #fff; font-weight: 700; }
 
+
+/* === 오주아 라인 모바일 글자 깨짐 완전 방지 === */
+.line-row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  padding: 13px 4px;
+  border-top: 1px solid var(--line);
+  font-size: 13.5px;
+  word-break: keep-all;
+}
+.line-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  width: 100%;
+}
+.line-left span {
+  min-width: 0;
+  line-height: 1.45;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.aujua-thumb {
+  width: 26px;
+  height: 54px;
+  object-fit: contain;
+  flex-shrink: 0;
+  margin-right: 0;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,0.08));
+}
+.line-row em {
+  align-self: flex-end;
+  white-space: nowrap;
+  font-style: normal;
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: -2px;
+}
+
 </style>
 </head>
 <body>
