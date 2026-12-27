@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#fcfcfb" />
-<title>김성렬님 | 하둔헤어 채이 실장</title>
+<title>김성렬 고객님 | 하둔헤어 채이 실장</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <style>
 :root {
@@ -559,7 +559,7 @@ function renderCustomerView(data) {
   }
 
   dateEl.textContent = data.visit || fmtDate();
-  greetEl.textContent = data.name ? `${data.name}님,\n방문해 주셔서 감사합니다.` : '방문해 주셔서 감사합니다.';
+  greetEl.textContent = data.name ? `${data.name} 고객님,\n방문해 주셔서 감사합니다.` : '방문해 주셔서 감사합니다.';
   introEl.textContent = '오늘 함께해 주셔서 기뻤어요. 집에서도 편하게 손질하실 수 있도록 오늘 시술 내용과 관리 방법을 정리해 드립니다.';
 
   const rows = [];
@@ -754,7 +754,7 @@ document.getElementById('savePngBtn').addEventListener('click', () => {
 
   const scale = 2, W = 720, pad = 64, inner = W - pad * 2;
   const mc = document.createElement('canvas').getContext('2d');
-  const greet = data.name ? `${data.name}님,\n방문해 주셔서 감사합니다.` : '방문해 주셔서 감사합니다.';
+  const greet = data.name ? `${data.name} 고객님,\n방문해 주셔서 감사합니다.` : '방문해 주셔서 감사합니다.';
   mc.font = '700 38px "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif';
   const gLines = wrap(mc, greet, inner);
   mc.font = '400 22px "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif';
